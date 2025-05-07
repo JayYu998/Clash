@@ -1,0 +1,48 @@
+# ==================== 必须保留的头部设置 ====================
+external-controller: 127.0.0.1:9090  # 启用本地控制接口，允许应用与 Clash 交互
+secret: ""  # 可留空，不设置密码，若需设置密码，填写密钥字符串
+
+# ==================== Part 1: 自动加载并更新订阅 ====================
+proxy-providers:
+  my_subscription:
+    type: http
+    url: "你的订阅链接"  # 在此处替换为你的Clash订阅链接
+    interval: 3600         # 每小时自动更新
+    health-check:
+      enable: true
+      interval: 600        # 每10分钟健康检查一次
+      url: http://www.gstatic.com/generate_204
+    path: ./my_subscription.yaml  # 缓存路径（相对于 Clash 配置文件目录）
+
+# ==================== Part 2: 策略组（自动从订阅获取） ====================
+proxy-groups:
+  - name: "Auto"
+    type: url-test
+    use:
+      - my_subscription
+    url: http://www.gstatic.com/generate_204
+    interval: 300  # 每5分钟测试一次
+
+  - name: "Select"
+    type: select
+    proxies:
+      - "Auto"
+      - "DIRECT"  # 允许选择直接连接
+
+# ==================== Part 3: 规则 ====================
+rules:
+  # 根据域名选择策略组
+  - DOMAIN-SUFFIX,google.com,Select
+  - DOMAIN-SUFFIX,youtube.com,Select
+  - DOMAIN-SUFFIX,facebook.com,Select
+  - DOMAIN-SUFFIX,twitter.com,Select
+  - DOMAIN-SUFFIX,instagram.com,Select
+
+  # 国内网站直连
+  - GEOIP,CN,DIRECT
+  - DOMAIN-SUFFIX,baidu.com,DIRECT
+  - DOMAIN-SUFFIX,weibo.com,DIRECT
+  - DOMAIN-SUFFIX,qq.com,DIRECT
+
+  # 默认规则
+  - MATCH,Select
