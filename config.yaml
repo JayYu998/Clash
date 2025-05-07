@@ -8,6 +8,7 @@ proxy-providers:
     type: http
     url: https://api.osss.vip/modules/servers/V2raySocks/subscribe/?sid=3981&token=0F97qN8Oaufo  # 订阅链接
     interval: 3600         # 每小时自动更新
+    proxy: DIRECT          #更新代理
     health-check:
       enable: true
       interval: 600        # 每10分钟健康检查一次
