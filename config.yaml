@@ -22,5 +22,17 @@ proxy-groups:
   - {name: "🦅 故障切换", type: fallback, use: ["my_subscription"], url: 'http://www.gstatic.com/generate_204', interval: 300 }
   - {name: "🌏 负载均衡", type: load-balance, use: ["my_subscription"], url: 'http://www.gstatic.com/generate_204', interval: 300 }
   - {name: "🎭 手动切换", type: select, use: ["my_subscription"]}
+  - {name: "AI", type: select, use: ["my_subscription"]}  
 
 # ==================== Part 3: 规则 ====================
+rules:
+# AI
+  - DOMAIN-KEYWORD,openai,AI
+  - DOMAIN-KEYWORD,gemini,AI
+  - DOMAIN-KEYWORD,copilot,AI
+# 其他
+  - DOMAIN-KEYWORD,penup,🇺🇳 国外网站
+  - DOMAIN-KEYWORD,mtalk,DIRECT
+  - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,DIRECT
+  - DOMAIN-SUFFIX,googleapis.cn,DIRECT
+  - DOMAIN,dl.google.com,DIRECT  
