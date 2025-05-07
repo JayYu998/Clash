@@ -30,6 +30,8 @@ rules:
   - DOMAIN-KEYWORD,openai,AI
   - DOMAIN-KEYWORD,gemini,AI
   - DOMAIN-KEYWORD,copilot,AI
+  - DOMAIN-KEYWORD,gcp,AI
+  - DOMAIN-KEYWORD,doubleclick,AI
 # 其他
   - DOMAIN-KEYWORD,penup,🇺🇳 国外网站
   - DOMAIN-KEYWORD,mtalk,DIRECT
