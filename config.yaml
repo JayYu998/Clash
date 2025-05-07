@@ -37,4 +37,5 @@ rules:
   - DOMAIN-KEYWORD,mtalk,DIRECT
   - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,DIRECT
   - DOMAIN-SUFFIX,googleapis.cn,DIRECT
-  - DOMAIN,dl.google.com,DIRECT  
+  - DOMAIN,dl.google.com,DIRECT
+  - MATCH,🚀 选择线路
