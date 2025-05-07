@@ -17,33 +17,10 @@ proxy-providers:
 
 # ==================== Part 2: 策略组（自动从订阅获取） ====================
 proxy-groups:
-  - name: "Auto"
-    type: url-test
-    use:
-      - my_subscription
-    url: http://www.gstatic.com/generate_204
-    interval: 300  # 每5分钟测试一次
-
-  - name: "Select"
-    type: select
-    proxies:
-      - "Auto"
-      - "DIRECT"  # 允许选择直接连接
+  - {name: "🚀 选择线路", type: select, proxies: ["🛰 自动选择", "🦅 故障切换","🌏 负载均衡","DIRECT"],use: ["my_subscription"]}
+  - {name: "🛰 自动选择", type: url-test, use: ["my_subscription"], url: "http://www.gstatic.com/generate_204", interval: 300}
+  - {name: "🦅 故障切换", type: fallback, use: ["my_subscription"], url: 'http://www.gstatic.com/generate_204', interval: 300 }
+  - {name: "🌏 负载均衡", type: load-balance, use: ["my_subscription"], url: 'http://www.gstatic.com/generate_204', interval: 300 }
+  - {name: "🎭 手动切换", type: select, use: ["my_subscription"]}
 
 # ==================== Part 3: 规则 ====================
-rules:
-  # 根据域名选择策略组
-  - DOMAIN-SUFFIX,google.com,Select
-  - DOMAIN-SUFFIX,youtube.com,Select
-  - DOMAIN-SUFFIX,facebook.com,Select
-  - DOMAIN-SUFFIX,twitter.com,Select
-  - DOMAIN-SUFFIX,instagram.com,Select
-
-  # 国内网站直连
-  - GEOIP,CN,DIRECT
-  - DOMAIN-SUFFIX,baidu.com,DIRECT
-  - DOMAIN-SUFFIX,weibo.com,DIRECT
-  - DOMAIN-SUFFIX,qq.com,DIRECT
-
-  # 默认规则
-  - MATCH,Select
