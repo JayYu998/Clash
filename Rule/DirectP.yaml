@@ -22,5 +22,5 @@ payload:
   - DOMAIN,dl.l.google.com
   - DOMAIN-SUFFIX,xn--ngstr-lra8j.com
   - DOMAIN-SUFFIX,googleapis.cn
-  - IP-CIDR203.208.49.65/32
-  - IP-CIDR203.208.39.225/32
+  - IP-CIDR,203.208.49.65/32
+  - IP-CIDR,203.208.39.225/32
