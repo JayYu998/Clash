@@ -22,16 +22,12 @@ proxy-groups:
   - {name: "🦅 故障切换", type: fallback, use: ["my_subscription"], url: 'http://www.gstatic.com/generate_204', interval: 300 }
   - {name: "🌏 负载均衡", type: load-balance, use: ["my_subscription"], url: 'http://www.gstatic.com/generate_204', interval: 300 }
   - {name: "🎭 手动切换", type: select, use: ["my_subscription"]}
-  - {name: "AI", type: select, use: ["my_subscription"]}  
+  - {name: "🇨🇳 国内网站", type: select, proxies: ["DIRECT","🌏 负载均衡","🛰 自动选择","🦅 故障切换"],use: ["my_subscription"]}
+  - {name: "AI", type: select, use: ["my_subscription"]}
 
 # ==================== Part 3: 规则 ====================
 rule-providers:
-  reject:
-    type: http
-    behavior: domain
-    url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt"
-    path: ./ruleset/reject.yaml
-    interval: 86400
+  reject: {type: http, behavior: domain, url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt", path: "./ruleset/reject.yaml", interval: 86400}
 
   icloud:
     type: http
