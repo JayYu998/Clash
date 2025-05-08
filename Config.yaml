@@ -57,7 +57,7 @@ rule-providers: # 规则集
   lancidr: { type: http, behavior: ipcidr, url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/lancidr.txt", path: "./ruleset/lancidr.yaml", interval: 604800 }
   applications: { type: http, behavior: classical, url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/applications.txt", path: "./ruleset/applications.yaml", interval: 604800 }
   DirectP: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/Clash/refs/heads/main/Rule/DirectP.yaml", path: "./ruleset/DirectP.yaml", interval: 604800,proxy: 🚀 选择线路 }
-AINetflix: { type: http, behavior: classical, url: https://github.com/JayYu998/Clash/blob/main/Rule%2FAINetflix.yaml", path: "./ruleset/DirectP.yaml", interval: 604800,proxy: 🚀 选择线路 }
+AINetflix: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/Clash/refs/heads/main/Rule/AINetflix.yaml", path: "./ruleset/AINetflix.yaml", interval: 604800,proxy: 🚀 选择线路 }
 rules: #规则
 # 自定义
   - RULE-SET,DirectP,🇨🇳 国内网站
