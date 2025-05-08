@@ -59,12 +59,9 @@ rule-providers: # 规则集
   DirectP: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/Clash/refs/heads/main/Rule/DirectP.yaml?token=GHSAT0AAAAAADDRS6PYOCXMUDD5DQSPGVMY2A45PDA", path: "./ruleset/DirectP.yaml", interval: 604800,proxy: 🚀 选择线路 }
   AINetflix: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/Clash/refs/heads/main/Rule/AINetflix.yaml?token=GHSAT0AAAAAADDRS6PZL4YDVYKVLRTH5GXW2A45Q5A", path: "./ruleset/AINetflix.yaml", interval: 604800,proxy: 🚀 选择线路 }
 rules: #规则
-# 自定义
+  # 自定义
   - RULE-SET,DirectP,🇨🇳 国内网站
   - RULE-SET,AINetflix,AI及流媒体
-# 其他
-  - DOMAIN-KEYWORD,penup,🚀 选择线路
-
   # Loyalsoldier规则
   - RULE-SET,applications,DIRECT
   - DOMAIN,clash.razord.top,DIRECT

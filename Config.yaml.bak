@@ -63,7 +63,7 @@ rules: #规则
   - RULE-SET,DirectP,🇨🇳 国内网站
   - RULE-SET,AINetflix,AI及流媒体
 # 其他
-  - DOMAIN-KEYWORD,penup,🎭 手动切换
+  - DOMAIN-KEYWORD,penup,🚀 选择线路
 
   # Loyalsoldier规则
   - RULE-SET,applications,DIRECT
