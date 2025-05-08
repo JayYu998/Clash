@@ -1,6 +1,7 @@
 # ==================== 必须保留的头部设置 ====================
 external-controller: 127.0.0.1:9090  # 启用本地控制接口，允许应用与 Clash 交互
 secret: ""  # 可留空，不设置密码，若需设置密码，填写密钥字符串
+allow-lan: true
 
 # ==================== Part 1: 自动加载并更新订阅 ====================
 proxy-providers:
@@ -15,7 +16,7 @@ proxy-providers:
       url: http://www.gstatic.com/generate_204
     path: ./my_subscription.yaml  # 缓存路径（相对于 Clash 配置文件目录）
 
-# ====================  策略组（自动从订阅获取） ====================
+# ==================== Part 2: 策略组（自动从订阅获取） ====================
 proxy-groups:
   - {name: "🚀 选择线路", type: select, proxies: ["🛰 自动选择", "🦅 故障切换","🌏 负载均衡","DIRECT"],use: ["my_subscription"]}
   - {name: "🛰 自动选择", type: url-test, use: ["my_subscription"], url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100}
