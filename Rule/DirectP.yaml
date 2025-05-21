@@ -24,3 +24,6 @@ payload:
   - DOMAIN-SUFFIX,googleapis.cn
   - IP-CIDR,203.208.49.65/32
   - IP-CIDR,203.208.39.225/32
+  
+# 其他
+  - DOMAIN,bing.com
