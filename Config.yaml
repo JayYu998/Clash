@@ -63,18 +63,18 @@ rules: #规则
   - RULE-SET,DirectP,🇨🇳 国内网站
   - RULE-SET,AINetflix,AI及流媒体
   # Loyalsoldier规则
-  - RULE-SET,applications,DIRECT
-  - DOMAIN,clash.razord.top,DIRECT
-  - DOMAIN,yacd.haishan.me,DIRECT
-  - RULE-SET,private,DIRECT
+  - RULE-SET,applications,🇨🇳 国内网站
+  - DOMAIN,clash.razord.top,🇨🇳 国内网站
+  - DOMAIN,yacd.haishan.me,🇨🇳 国内网站
+  - RULE-SET,private,🇨🇳 国内网站
   - RULE-SET,reject,REJECT
-  - RULE-SET,icloud,DIRECT
-  - RULE-SET,apple,DIRECT
+  - RULE-SET,icloud,🇨🇳 国内网站
+  - RULE-SET,apple,🇨🇳 国内网站
   - RULE-SET,proxy,🚀 选择线路
-  - RULE-SET,direct,DIRECT
-  - RULE-SET,lancidr,DIRECT
-  - RULE-SET,cncidr,DIRECT
+  - RULE-SET,direct,🇨🇳 国内网站
+  - RULE-SET,lancidr,🇨🇳 国内网站
+  - RULE-SET,cncidr,🇨🇳 国内网站
   - RULE-SET,telegramcidr,🚀 选择线路
-  - GEOIP,LAN,DIRECT
-  - GEOIP,CN,DIRECT
+  - GEOIP,LAN,🇨🇳 国内网站
+  - GEOIP,CN,🇨🇳 国内网站
   - MATCH,🚀 选择线路
