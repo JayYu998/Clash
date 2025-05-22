@@ -56,25 +56,25 @@ rule-providers: # 规则集
   cncidr: { type: http, behavior: ipcidr, url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/cncidr.txt", path: "./ruleset/cncidr.yaml", interval: 604800 }
   lancidr: { type: http, behavior: ipcidr, url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/lancidr.txt", path: "./ruleset/lancidr.yaml", interval: 604800 }
   applications: { type: http, behavior: classical, url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/applications.txt", path: "./ruleset/applications.yaml", interval: 604800 }
-  DirectP: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/Clash/refs/heads/main/Rule/DirectP.yaml?token=GHSAT0AAAAAADDRS6PYOCXMUDD5DQSPGVMY2A45PDA", path: "./ruleset/DirectP.yaml", interval: 604800,proxy: 🚀 选择线路 }
-  AINetflix: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/Clash/refs/heads/main/Rule/AINetflix.yaml?token=GHSAT0AAAAAADDRS6PZL4YDVYKVLRTH5GXW2A45Q5A", path: "./ruleset/AINetflix.yaml", interval: 604800,proxy: 🚀 选择线路 }
+  DirectP: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/Clash/refs/heads/main/Rule/DirectP.yaml?token=GHSAT0AAAAAADDRS6PY7EESSQCDPMTIFPQ22BOBNCA", path: "./ruleset/DirectP.yaml", interval: 604800,proxy: 🚀 选择线路 }
+  AINetflix: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/Clash/refs/heads/main/Rule/AINetflix.yaml?token=GHSAT0AAAAAADDRS6PYIUJSHRVGKKK2RD2I2BOBOIA", path: "./ruleset/AINetflix.yaml", interval: 604800,proxy: 🚀 选择线路 }
 rules: #规则
   # 自定义
   - RULE-SET,DirectP,🇨🇳 国内网站
   - RULE-SET,AINetflix,AI及流媒体
   # Loyalsoldier规则
-  - RULE-SET,applications,DIRECT
-  - DOMAIN,clash.razord.top,DIRECT
-  - DOMAIN,yacd.haishan.me,DIRECT
-  - RULE-SET,private,DIRECT
+  - RULE-SET,applications,🇨🇳 国内网站
+  - DOMAIN,clash.razord.top,🇨🇳 国内网站
+  - DOMAIN,yacd.haishan.me,🇨🇳 国内网站
+  - RULE-SET,private,🇨🇳 国内网站
   - RULE-SET,reject,REJECT
-  - RULE-SET,icloud,DIRECT
-  - RULE-SET,apple,DIRECT
+  - RULE-SET,icloud,🇨🇳 国内网站
+  - RULE-SET,apple,🇨🇳 国内网站
   - RULE-SET,proxy,🚀 选择线路
-  - RULE-SET,direct,DIRECT
-  - RULE-SET,lancidr,DIRECT
-  - RULE-SET,cncidr,DIRECT
+  - RULE-SET,direct,🇨🇳 国内网站
+  - RULE-SET,lancidr,🇨🇳 国内网站
+  - RULE-SET,cncidr,🇨🇳 国内网站
   - RULE-SET,telegramcidr,🚀 选择线路
-  - GEOIP,LAN,DIRECT
-  - GEOIP,CN,DIRECT
+  - GEOIP,LAN,🇨🇳 国内网站
+  - GEOIP,CN,🇨🇳 国内网站
   - MATCH,🚀 选择线路
