@@ -7,7 +7,8 @@ allow-lan: true
 proxy-providers:
   my_subscription:
     type: http
-    url: https://api.osss.vip/modules/servers/V2raySocks/subscribe/?sid=3981&token=N1AkP7TTI7bx  # 订阅链接
+    url: https://api.osss.vip/modules/servers/V2raySocks/subscribe/?sid=3981&token=N1AkP7TTI7bx
+   # url: https://sub.wjkc.kxrdy.cn/api/subscript/clash/68cb559c81a318eb88ad752a/58bd5261-d1b2-4b4f-8a89-ff805922f281  # 订阅链接
     interval: 604800         # 每周自动更新
     proxy: DIRECT          #更新代理
     health-check:
@@ -56,8 +57,8 @@ rule-providers: # 规则集
   cncidr: { type: http, behavior: ipcidr, url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/cncidr.txt", path: "./ruleset/cncidr.yaml", interval: 604800 }
   lancidr: { type: http, behavior: ipcidr, url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/lancidr.txt", path: "./ruleset/lancidr.yaml", interval: 604800 }
   applications: { type: http, behavior: classical, url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/applications.txt", path: "./ruleset/applications.yaml", interval: 604800 }
-  DirectP: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/Clash/refs/heads/main/Rule/DirectP.yaml?token=GHSAT0AAAAAADDRS6PY7EESSQCDPMTIFPQ22BOBNCA", path: "./ruleset/DirectP.yaml", interval: 604800,proxy: 🚀 选择线路 }
-  AINetflix: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/Clash/refs/heads/main/Rule/AINetflix.yaml?token=GHSAT0AAAAAADDRS6PYIUJSHRVGKKK2RD2I2BOBOIA", path: "./ruleset/AINetflix.yaml", interval: 604800,proxy: 🚀 选择线路 }
+  DirectP: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/ClashRule/refs/heads/main/Rule/DirectP.yaml", path: "./ruleset/DirectP.yaml", interval: 604800,proxy: 🚀 选择线路 }
+  AINetflix: { type: http, behavior: classical, url: "https://raw.githubusercontent.com/JayYu998/ClashRule/refs/heads/main/Rule/AINetflix.yaml", path: "./ruleset/AINetflix.yaml", interval: 604800,proxy: 🚀 选择线路 }
 rules: #规则
   # 自定义
   - RULE-SET,DirectP,🇨🇳 国内网站
