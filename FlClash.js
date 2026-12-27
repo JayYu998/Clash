@@ -23,6 +23,7 @@ const main = (config) => {
   // 公共参数
   const TEST_URL = "https://www.gstatic.com/generate_204";
   const CN_DNS = ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"];
+  const FCM_DNS = ["https://1.1.1.1/dns-query#自动选择"];
   const GLOBAL_DNS = ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"];
   const EXCLUDE_INFO = "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$";
   const EXCLUDE_AUTO = EXCLUDE_INFO + "|[2-9]\\s*[x×]|[1-9][0-9]+\\s*[x×]";
@@ -114,8 +115,8 @@ const main = (config) => {
       "+.xn--ngstr-lra8j.com": CN_DNS,
       "+.gvt1.com": CN_DNS,
       // FCM 与 GMS
-      // FCM 主服务器使用系统 DNS，保留真实 IPv6 解析
-      ...Object.fromEntries(FCM_MAIN.map(d => [d, ["system"]])),
+      // FCM 主服务器单独使用 Cloudflare DoH，避免其他 DNS 返回空 AAAA
+      ...Object.fromEntries(FCM_MAIN.map(d => [d, FCM_DNS])),
       ...Object.fromEntries(FCM_ALT.map(d => [d, GLOBAL_DNS])),
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
       // 三星、苹果、微软
