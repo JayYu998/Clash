@@ -1,6 +1,7 @@
 const main = (config) => {
   // 基础配置
   config.mode = "rule";
+  config.ipv6 = true;
   config["unified-delay"] = true;
   config["tcp-concurrent"] = true;
   config.profile = {
@@ -89,7 +90,7 @@ const main = (config) => {
   // DNS 配置
   config.dns = {
     enable: true,
-    ipv6: false,
+    ipv6: true,
     "cache-algorithm": "arc",
     "respect-rules": true,
     "prefer-h3": false,
@@ -113,7 +114,8 @@ const main = (config) => {
       "+.xn--ngstr-lra8j.com": CN_DNS,
       "+.gvt1.com": CN_DNS,
       // FCM 与 GMS
-      ...Object.fromEntries(FCM_MAIN.map(d => [d, CN_DNS])),
+      // FCM 主服务器使用系统 DNS，保留真实 IPv6 解析
+      ...Object.fromEntries(FCM_MAIN.map(d => [d, ["system"]])),
       ...Object.fromEntries(FCM_ALT.map(d => [d, GLOBAL_DNS])),
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
       // 三星、苹果、微软

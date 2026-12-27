@@ -1,5 +1,6 @@
 {
   "mode": "rule",
+  "ipv6": true,
   "unified-delay": true,
   "tcp-concurrent": true,
   "profile": {
@@ -51,7 +52,7 @@
   },
   "dns": {
     "enable": true,
-    "ipv6": false,
+    "ipv6": true,
     "cache-algorithm": "arc",
     "respect-rules": true,
     "prefer-h3": false,
@@ -87,7 +88,7 @@
       "dl-ssl.google.com": ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"],
       "+.xn--ngstr-lra8j.com": ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"],
       "+.gvt1.com": ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"],
-      "mtalk.google.com": ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"],
+      "mtalk.google.com": ["system"],
       "alt1-mtalk.google.com": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"],
       "alt2-mtalk.google.com": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"],
       "alt3-mtalk.google.com": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"],
