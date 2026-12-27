@@ -23,7 +23,7 @@ const main = (config) => {
   // 公共参数
   const TEST_URL = "https://www.gstatic.com/generate_204";
   const CN_DNS = ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"];
-  const FCM_DNS = ["https://1.1.1.1/dns-query#自动选择"];
+  const FCM_DNS = ["https://8.8.8.8/dns-query#自动选择"];
   const GLOBAL_DNS = ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"];
   const EXCLUDE_INFO = "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$";
   const EXCLUDE_AUTO = EXCLUDE_INFO + "|[2-9]\\s*[x×]|[1-9][0-9]+\\s*[x×]";
@@ -52,7 +52,7 @@ const main = (config) => {
   ];
 
   // FCM 推送
-  const FCM_MAIN = ["mtalk.google.com"];
+  const FCM_MAIN = ["mtalk.google.com", "mobile-gtalk.l.google.com"];
   const FCM_ALT = [
     "alt1-mtalk.google.com", "alt2-mtalk.google.com", "alt3-mtalk.google.com", "alt4-mtalk.google.com",
     "alt5-mtalk.google.com", "alt6-mtalk.google.com", "alt7-mtalk.google.com", "alt8-mtalk.google.com",
@@ -92,11 +92,13 @@ const main = (config) => {
   config.dns = {
     enable: true,
     ipv6: true,
+    "ipv6-timeout": 1000,
     "cache-algorithm": "arc",
     "respect-rules": true,
     "prefer-h3": false,
     "enhanced-mode": "fake-ip",
     "fake-ip-range": "198.18.0.1/16",
+    "fake-ip-range6": "fdfe:dcba:9876::1/64",
     "fake-ip-filter-mode": "blacklist",
     "fake-ip-filter": [
       "+.lan", "+.local", "+.localhost", "+.localdomain", "geosite:private",
@@ -115,7 +117,7 @@ const main = (config) => {
       "+.xn--ngstr-lra8j.com": CN_DNS,
       "+.gvt1.com": CN_DNS,
       // FCM 与 GMS
-      // FCM 主服务器单独使用 Cloudflare DoH，避免其他 DNS 返回空 AAAA
+      // FCM 主服务器及 CNAME 使用 Google DoH，避免并发 DNS 的空 AAAA 响应先返回
       ...Object.fromEntries(FCM_MAIN.map(d => [d, FCM_DNS])),
       ...Object.fromEntries(FCM_ALT.map(d => [d, GLOBAL_DNS])),
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
