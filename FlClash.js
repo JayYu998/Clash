@@ -134,6 +134,26 @@ const main = (config) => {
     }
   };
 
+  // 仅供 FCM 推送使用。保留订阅节点，重跑脚本时复用已有出口。
+  const nodes = Array.isArray(config.proxies) ? config.proxies : [];
+  const baseName = "IPv6优先直连";
+  let fcmDirect = baseName;
+  for (let n = 2; ; n++) {
+    const existing = nodes.find(node => node.name === fcmDirect);
+    if (!existing) {
+      config.proxies = [...nodes, {
+        name: fcmDirect,
+        type: "direct",
+        "ip-version": "ipv6-prefer",
+        udp: true
+      }];
+      break;
+    }
+    if (existing.type === "direct" && existing["ip-version"] === "ipv6-prefer"
+        && existing.udp === true && Object.keys(existing).length === 4) break;
+    fcmDirect = baseName + " " + n;
+  }
+
   // 代理组公共参数
   const REGIONS = ["香港", "台湾", "日本", "新加坡", "美国"];
   const PROXY_OPTIONS = ["自动选择", ...REGIONS, "全部节点", "DIRECT"];
@@ -166,7 +186,7 @@ const main = (config) => {
     selectGroup("苹果服务", DIRECT_OPTIONS),
     selectGroup("微软服务", DIRECT_OPTIONS),
     selectGroup("Google下载", ["DIRECT", "Google", "自动选择", ...REGIONS, "全部节点"]),
-    selectGroup("FCM推送", DIRECT_OPTIONS),
+    selectGroup("FCM推送", [fcmDirect, ...DIRECT_OPTIONS]),
     selectGroup("FCM备用", ["香港", "日本", "新加坡", "台湾", "美国", "自动选择", "全部节点", "DIRECT"]),
     selectGroup("三星服务", DIRECT_OPTIONS),
     regionGroup("香港", HK),

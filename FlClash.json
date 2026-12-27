@@ -143,6 +143,14 @@
       "geosite:geolocation-!cn": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"]
     }
   },
+  "proxies": [
+    {
+      "name": "IPv6优先直连",
+      "type": "direct",
+      "ip-version": "ipv6-prefer",
+      "udp": true
+    }
+  ],
   "proxy-groups": [
     {
       "name": "默认",
@@ -187,7 +195,7 @@
     {
       "name": "FCM推送",
       "type": "select",
-      "proxies": ["DIRECT", "自动选择", "香港", "台湾", "日本", "新加坡", "美国", "全部节点"]
+      "proxies": ["IPv6优先直连", "DIRECT", "自动选择", "香港", "台湾", "日本", "新加坡", "美国", "全部节点"]
     },
     {
       "name": "FCM备用",
