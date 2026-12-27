@@ -122,6 +122,7 @@ const main = (config) => {
       ...Object.fromEntries([...SAMSUNG_CN, ...SAMSUNG_GLOBAL].map(d => [`+.${d}`, CN_DNS])),
       "geosite:apple": CN_DNS,
       "+.officeapps.live.com": CN_DNS,
+      "geosite:github": GLOBAL_DNS,
       "geosite:microsoft": CN_DNS,
       "geosite:onedrive": CN_DNS,
       // 国内外通用 DNS
@@ -223,6 +224,7 @@ const main = (config) => {
     // 微软服务
     "DOMAIN-SUFFIX,officeapps.live.com,微软服务",
     "GEOSITE,onedrive,微软服务",
+    "GEOSITE,github,默认",
     "GEOSITE,microsoft,微软服务",
     // 国内特殊服务
     "GEOSITE,steam@cn,DIRECT",
