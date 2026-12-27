@@ -38,7 +38,6 @@
       "+.push.apple.com",
       "+.push.google.com",
       "mtalk.google.com",
-      "mobile-gtalk.l.google.com",
       "alt1-mtalk.google.com",
       "alt2-mtalk.google.com",
       "alt3-mtalk.google.com",
@@ -54,7 +53,6 @@
   "dns": {
     "enable": true,
     "ipv6": true,
-    "ipv6-timeout": 1000,
     "cache-algorithm": "arc",
     "respect-rules": true,
     "prefer-h3": false,
@@ -75,8 +73,7 @@
       "time.*.edu.cn",
       "ntp.*.com",
       "+.pool.ntp.org",
-      "mtalk.google.com",
-      "mobile-gtalk.l.google.com"
+      "mtalk.google.com"
     ],
     "default-nameserver": ["223.5.5.5", "119.29.29.29"],
     "nameserver": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"],
@@ -93,7 +90,6 @@
       "+.xn--ngstr-lra8j.com": ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"],
       "+.gvt1.com": ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"],
       "mtalk.google.com": ["https://8.8.8.8/dns-query#自动选择"],
-      "mobile-gtalk.l.google.com": ["https://8.8.8.8/dns-query#自动选择"],
       "alt1-mtalk.google.com": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"],
       "alt2-mtalk.google.com": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"],
       "alt3-mtalk.google.com": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"],
@@ -143,14 +139,6 @@
       "geosite:geolocation-!cn": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"]
     }
   },
-  "proxies": [
-    {
-      "name": "IPv6优先直连",
-      "type": "direct",
-      "ip-version": "ipv6-prefer",
-      "udp": true
-    }
-  ],
   "proxy-groups": [
     {
       "name": "默认",
@@ -195,7 +183,7 @@
     {
       "name": "FCM推送",
       "type": "select",
-      "proxies": ["IPv6优先直连", "DIRECT", "自动选择", "香港", "台湾", "日本", "新加坡", "美国", "全部节点"]
+      "proxies": ["DIRECT", "自动选择", "香港", "台湾", "日本", "新加坡", "美国", "全部节点"]
     },
     {
       "name": "FCM备用",
@@ -302,7 +290,6 @@
     "DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Google",
     "DOMAIN-SUFFIX,gvt1.com,Google",
     "DOMAIN,mtalk.google.com,FCM推送",
-    "DOMAIN,mobile-gtalk.l.google.com,FCM推送",
     "DOMAIN,alt1-mtalk.google.com,FCM备用",
     "DOMAIN,alt2-mtalk.google.com,FCM备用",
     "DOMAIN,alt3-mtalk.google.com,FCM备用",

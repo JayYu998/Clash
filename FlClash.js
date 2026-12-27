@@ -23,7 +23,6 @@ const main = (config) => {
   // 公共参数
   const TEST_URL = "https://www.gstatic.com/generate_204";
   const CN_DNS = ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"];
-  const FCM_DNS = ["https://8.8.8.8/dns-query#自动选择"];
   const GLOBAL_DNS = ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"];
   const EXCLUDE_INFO = "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$";
   const EXCLUDE_AUTO = EXCLUDE_INFO + "|[2-9]\\s*[x×]|[1-9][0-9]+\\s*[x×]";
@@ -52,7 +51,7 @@ const main = (config) => {
   ];
 
   // FCM 推送
-  const FCM_MAIN = ["mtalk.google.com", "mobile-gtalk.l.google.com"];
+  const FCM_MAIN = "mtalk.google.com";
   const FCM_ALT = [
     "alt1-mtalk.google.com", "alt2-mtalk.google.com", "alt3-mtalk.google.com", "alt4-mtalk.google.com",
     "alt5-mtalk.google.com", "alt6-mtalk.google.com", "alt7-mtalk.google.com", "alt8-mtalk.google.com",
@@ -85,14 +84,13 @@ const main = (config) => {
         ports: [443, 8443]
       }
     },
-    "skip-domain": ["Mijia Cloud", "+.push.apple.com", "+.push.google.com", ...FCM_MAIN, ...FCM_ALT]
+    "skip-domain": ["Mijia Cloud", "+.push.apple.com", "+.push.google.com", FCM_MAIN, ...FCM_ALT]
   };
 
   // DNS 配置
   config.dns = {
     enable: true,
     ipv6: true,
-    "ipv6-timeout": 1000,
     "cache-algorithm": "arc",
     "respect-rules": true,
     "prefer-h3": false,
@@ -103,7 +101,7 @@ const main = (config) => {
     "fake-ip-filter": [
       "+.lan", "+.local", "+.localhost", "+.localdomain", "geosite:private",
       "+.msftconnecttest.com", "+.msftncsi.com", "time.*.com", "time.*.gov",
-      "time.*.edu.cn", "ntp.*.com", "+.pool.ntp.org", ...FCM_MAIN
+      "time.*.edu.cn", "ntp.*.com", "+.pool.ntp.org", FCM_MAIN
     ],
     "default-nameserver": ["223.5.5.5", "119.29.29.29"],
     nameserver: GLOBAL_DNS,
@@ -117,8 +115,7 @@ const main = (config) => {
       "+.xn--ngstr-lra8j.com": CN_DNS,
       "+.gvt1.com": CN_DNS,
       // FCM 与 GMS
-      // FCM 主服务器及 CNAME 使用 Google DoH，避免并发 DNS 的空 AAAA 响应先返回
-      ...Object.fromEntries(FCM_MAIN.map(d => [d, FCM_DNS])),
+      [FCM_MAIN]: ["https://8.8.8.8/dns-query#自动选择"],
       ...Object.fromEntries(FCM_ALT.map(d => [d, GLOBAL_DNS])),
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
       // 三星、苹果、微软
@@ -133,26 +130,6 @@ const main = (config) => {
       "geosite:geolocation-!cn": GLOBAL_DNS
     }
   };
-
-  // 仅供 FCM 推送使用。保留订阅节点，重跑脚本时复用已有出口。
-  const nodes = Array.isArray(config.proxies) ? config.proxies : [];
-  const baseName = "IPv6优先直连";
-  let fcmDirect = baseName;
-  for (let n = 2; ; n++) {
-    const existing = nodes.find(node => node.name === fcmDirect);
-    if (!existing) {
-      config.proxies = [...nodes, {
-        name: fcmDirect,
-        type: "direct",
-        "ip-version": "ipv6-prefer",
-        udp: true
-      }];
-      break;
-    }
-    if (existing.type === "direct" && existing["ip-version"] === "ipv6-prefer"
-        && existing.udp === true && Object.keys(existing).length === 4) break;
-    fcmDirect = baseName + " " + n;
-  }
 
   // 代理组公共参数
   const REGIONS = ["香港", "台湾", "日本", "新加坡", "美国"];
@@ -186,7 +163,7 @@ const main = (config) => {
     selectGroup("苹果服务", DIRECT_OPTIONS),
     selectGroup("微软服务", DIRECT_OPTIONS),
     selectGroup("Google下载", ["DIRECT", "Google", "自动选择", ...REGIONS, "全部节点"]),
-    selectGroup("FCM推送", [fcmDirect, ...DIRECT_OPTIONS]),
+    selectGroup("FCM推送", DIRECT_OPTIONS),
     selectGroup("FCM备用", ["香港", "日本", "新加坡", "台湾", "美国", "自动选择", "全部节点", "DIRECT"]),
     selectGroup("三星服务", DIRECT_OPTIONS),
     regionGroup("香港", HK),
@@ -227,7 +204,7 @@ const main = (config) => {
     "DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Google",
     "DOMAIN-SUFFIX,gvt1.com,Google",
     // FCM
-    ...FCM_MAIN.map(d => `DOMAIN,${d},FCM推送`),
+    `DOMAIN,${FCM_MAIN},FCM推送`,
     ...FCM_ALT.map(d => `DOMAIN,${d},FCM备用`),
     "GEOSITE,googlefcm,FCM推送",
     // GMS
