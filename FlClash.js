@@ -115,7 +115,8 @@ const main = (config) => {
       "+.xn--ngstr-lra8j.com": CN_DNS,
       "+.gvt1.com": CN_DNS,
       // FCM 与 GMS
-      [FCM_MAIN]: ["https://8.8.8.8/dns-query#自动选择"],
+      // 测试：仅屏蔽 mtalk.google.com 的 A 记录。恢复双栈请切回 main 脚本。
+      [FCM_MAIN]: ["https://8.8.8.8/dns-query#自动选择&disable-ipv4=true"],
       ...Object.fromEntries(FCM_ALT.map(d => [d, GLOBAL_DNS])),
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
       // 三星、苹果、微软
