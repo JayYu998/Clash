@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+- 合并 FCM 主备分流：所有 mtalk 主备域名及 googlefcm 分类直接使用 DIRECT，取消两个 FCM 代理组；主备统一 Google DoH 双栈解析并排除 Fake-IP，其他服务分流保持不变。备用服务器直连稳定性待手机验证。
+
 - FCM 恢复双栈 DNS（保留 A / AAAA），主服务器仍使用 Google DoH，默认 DIRECT；保留真实 IP 解析例外和备用代理组，不引入强制 IPv6 节点、自动直连实验组或虚拟网卡改动。以连接稳定性为优先，待手机长期验证。
 
 - FCM 主服务器使用 Google DoH，仅屏蔽该域名的 A 记录；普通 DIRECT 即可使用 IPv6，移除强制 IPv6 测试节点及 FCM 专用嗅探排除项（精简后已通过三星手机 FlClash IPv6 连接实测）。保留备用服务器及其它 IPv6 配置。
