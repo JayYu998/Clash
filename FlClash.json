@@ -78,7 +78,7 @@
       "dl-ssl.google.com": ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"],
       "+.xn--ngstr-lra8j.com": ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"],
       "+.gvt1.com": ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"],
-      "mtalk.google.com": ["https://8.8.8.8/dns-query#自动选择&disable-ipv4=true"],
+      "mtalk.google.com": ["https://8.8.8.8/dns-query#自动选择"],
       "alt1-mtalk.google.com": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"],
       "alt2-mtalk.google.com": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"],
       "alt3-mtalk.google.com": ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"],
