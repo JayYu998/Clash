@@ -51,8 +51,8 @@ const main = (config) => {
   ];
 
   // FCM 推送
-  const FCM_MAIN = "mtalk.google.com";
-  const FCM_ALT = [
+  const FCM_DOMAINS = [
+    "mtalk.google.com",
     "alt1-mtalk.google.com", "alt2-mtalk.google.com", "alt3-mtalk.google.com", "alt4-mtalk.google.com",
     "alt5-mtalk.google.com", "alt6-mtalk.google.com", "alt7-mtalk.google.com", "alt8-mtalk.google.com",
     "mtalk-dev.google.com", "mtalk-staging.google.com"
@@ -101,7 +101,7 @@ const main = (config) => {
     "fake-ip-filter": [
       "+.lan", "+.local", "+.localhost", "+.localdomain", "geosite:private",
       "+.msftconnecttest.com", "+.msftncsi.com", "time.*.com", "time.*.gov",
-      "time.*.edu.cn", "ntp.*.com", "+.pool.ntp.org", FCM_MAIN
+      "time.*.edu.cn", "ntp.*.com", "+.pool.ntp.org", ...FCM_DOMAINS
     ],
     "default-nameserver": ["223.5.5.5", "119.29.29.29"],
     nameserver: GLOBAL_DNS,
@@ -115,9 +115,8 @@ const main = (config) => {
       "+.xn--ngstr-lra8j.com": CN_DNS,
       "+.gvt1.com": CN_DNS,
       // FCM 与 GMS
-      // FCM 主服务器保留 A / AAAA，按网络条件选择 IPv4 或 IPv6。
-      [FCM_MAIN]: ["https://8.8.8.8/dns-query#自动选择"],
-      ...Object.fromEntries(FCM_ALT.map(d => [d, GLOBAL_DNS])),
+      // FCM 主备统一使用 Google DoH，保留 A / AAAA。
+      ...Object.fromEntries(FCM_DOMAINS.map(d => [d, ["https://8.8.8.8/dns-query#自动选择"]])),
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
       // 三星、苹果、微软
       ...Object.fromEntries([...SAMSUNG_CN, ...SAMSUNG_GLOBAL].map(d => [`+.${d}`, CN_DNS])),
@@ -154,7 +153,7 @@ const main = (config) => {
     timeout: 5000
   });
 
-  // 代理分组（18组）
+  // 代理分组（16组）
   config["proxy-groups"] = [
     selectGroup("默认", ["自动选择", "DIRECT", ...REGIONS, "全部节点"]),
     selectGroup("Google", PROXY_OPTIONS),
@@ -164,8 +163,6 @@ const main = (config) => {
     selectGroup("苹果服务", DIRECT_OPTIONS),
     selectGroup("微软服务", DIRECT_OPTIONS),
     selectGroup("Google下载", ["DIRECT", "Google", "自动选择", ...REGIONS, "全部节点"]),
-    selectGroup("FCM推送", DIRECT_OPTIONS),
-    selectGroup("FCM备用", ["香港", "日本", "新加坡", "台湾", "美国", "自动选择", "全部节点", "DIRECT"]),
     selectGroup("三星服务", DIRECT_OPTIONS),
     regionGroup("香港", HK),
     regionGroup("台湾", TW),
@@ -204,10 +201,9 @@ const main = (config) => {
     ...PLAY_DOWNLOAD_IP.map(ip => `IP-CIDR,${ip},Google下载,no-resolve`),
     "DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Google",
     "DOMAIN-SUFFIX,gvt1.com,Google",
-    // FCM
-    `DOMAIN,${FCM_MAIN},FCM推送`,
-    ...FCM_ALT.map(d => `DOMAIN,${d},FCM备用`),
-    "GEOSITE,googlefcm,FCM推送",
+    // FCM 主备统一直连，不单独建组
+    ...FCM_DOMAINS.map(d => `DOMAIN,${d},DIRECT`),
+    "GEOSITE,googlefcm,DIRECT",
     // GMS
     ...GMS_DOMAINS.map(d => `DOMAIN,${d},Google`),
     "DOMAIN-SUFFIX,ggpht.com,Google",
