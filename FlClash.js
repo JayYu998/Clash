@@ -112,6 +112,8 @@ const main = (config) => {
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
       // 三星、苹果、微软
       ...Object.fromEntries([...SAMSUNG_CN, ...SAMSUNG_GLOBAL].map(d => [`+.${d}`, CN_DNS])),
+      // 三星固件更新 CDN：优先使用国内 DNS 调度
+      "+.ospserver.net": CN_DNS,
       "geosite:apple": CN_DNS,
       "+.officeapps.live.com": CN_DNS,
       "geosite:github": GLOBAL_DNS,

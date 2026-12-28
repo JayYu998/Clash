@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+- 三星系统更新 DNS 专项优化：`+.ospserver.net` 使用已有国内 DoH（223.5.5.5、120.53.53.53，DIRECT），保留三星服务分流、Fake-IP、IPv6 和所有其他配置；下载改善待手机验证。
+
 - 全面精简与优化：FCM 统一使用 googlefcm 规则集进行直连、双栈 Google DoH 解析及 Fake-IP 排除（覆盖 mtalk4）；广告拦截移至通用三星、苹果分类之前；修正倍率与地区匹配，空节点组回退 REJECT，测速要求 HTTP 204。保留 Google Play、三星服务、IPv6 和其他 DNS 策略，JS/JSON 一致性及静态测试通过，待手机运行验证。
 
 - 合并 FCM 主备分流：所有 mtalk 主备域名及 googlefcm 分类直接使用 DIRECT，取消两个 FCM 代理组；主备统一 Google DoH 双栈解析并排除 Fake-IP，其他服务分流保持不变。备用服务器直连稳定性待手机验证。
