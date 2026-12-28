@@ -115,8 +115,8 @@ const main = (config) => {
       "+.xn--ngstr-lra8j.com": CN_DNS,
       "+.gvt1.com": CN_DNS,
       // FCM 与 GMS
-      // FCM 主服务器仅返回 AAAA（IPv6）；备用服务器仍使用双栈 DNS。
-      [FCM_MAIN]: ["https://8.8.8.8/dns-query#自动选择&disable-ipv4=true"],
+      // FCM 主服务器保留 A / AAAA，按网络条件选择 IPv4 或 IPv6。
+      [FCM_MAIN]: ["https://8.8.8.8/dns-query#自动选择"],
       ...Object.fromEntries(FCM_ALT.map(d => [d, GLOBAL_DNS])),
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
       // 三星、苹果、微软
