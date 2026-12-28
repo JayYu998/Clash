@@ -115,8 +115,8 @@ const main = (config) => {
       "+.xn--ngstr-lra8j.com": CN_DNS,
       "+.gvt1.com": CN_DNS,
       // FCM 与 GMS
-      // FCM 主服务器仅返回 AAAA（IPv6）；备用服务器仍使用双栈 DNS。
-      [FCM_MAIN]: ["https://8.8.8.8/dns-query#自动选择&disable-ipv4=true"],
+      // FCM 主服务器与备用服务器均保留 A / AAAA 记录。
+      [FCM_MAIN]: ["https://8.8.8.8/dns-query#自动选择"],
       ...Object.fromEntries(FCM_ALT.map(d => [d, GLOBAL_DNS])),
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
       // 三星、苹果、微软
@@ -131,6 +131,26 @@ const main = (config) => {
       "geosite:geolocation-!cn": GLOBAL_DNS
     }
   };
+
+  // FCM IPv6 出站：仅限制这个直连节点的拨号地址族，不屏蔽 DNS A 记录。
+  const nodes = Array.isArray(config.proxies) ? config.proxies : [];
+  const v6BaseName = "FCM IPv6直连";
+  let v6Name = v6BaseName;
+  for (let n = 2; ; n++) {
+    const existing = nodes.find(node => node.name === v6Name);
+    if (!existing) {
+      config.proxies = [...nodes, {
+        name: v6Name,
+        type: "direct",
+        "ip-version": "ipv6",
+        udp: true
+      }];
+      break;
+    }
+    if (existing.type === "direct" && existing["ip-version"] === "ipv6"
+        && existing.udp === true && Object.keys(existing).length === 4) break;
+    v6Name = v6BaseName + " " + n;
+  }
 
   // 代理组公共参数
   const REGIONS = ["香港", "台湾", "日本", "新加坡", "美国"];
@@ -154,7 +174,7 @@ const main = (config) => {
     timeout: 5000
   });
 
-  // 代理分组（18组）
+  // 代理分组（19组）
   config["proxy-groups"] = [
     selectGroup("默认", ["自动选择", "DIRECT", ...REGIONS, "全部节点"]),
     selectGroup("Google", PROXY_OPTIONS),
@@ -164,7 +184,16 @@ const main = (config) => {
     selectGroup("苹果服务", DIRECT_OPTIONS),
     selectGroup("微软服务", DIRECT_OPTIONS),
     selectGroup("Google下载", ["DIRECT", "Google", "自动选择", ...REGIONS, "全部节点"]),
-    selectGroup("FCM推送", DIRECT_OPTIONS),
+    selectGroup("FCM推送", ["FCM自动直连", ...DIRECT_OPTIONS]),
+    {
+      name: "FCM自动直连",
+      type: "fallback",
+      proxies: [v6Name, "DIRECT"],
+      url: TEST_URL,
+      interval: 60,
+      lazy: false,
+      timeout: 5000
+    },
     selectGroup("FCM备用", ["香港", "日本", "新加坡", "台湾", "美国", "自动选择", "全部节点", "DIRECT"]),
     selectGroup("三星服务", DIRECT_OPTIONS),
     regionGroup("香港", HK),
