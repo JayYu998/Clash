@@ -84,7 +84,7 @@ const main = (config) => {
         ports: [443, 8443]
       }
     },
-    "skip-domain": ["Mijia Cloud", "+.push.apple.com", "+.push.google.com", FCM_MAIN, ...FCM_ALT]
+    "skip-domain": ["Mijia Cloud", "+.push.apple.com", "+.push.google.com"]
   };
 
   // DNS 配置
@@ -115,7 +115,7 @@ const main = (config) => {
       "+.xn--ngstr-lra8j.com": CN_DNS,
       "+.gvt1.com": CN_DNS,
       // FCM 与 GMS
-      // 测试：仅屏蔽 mtalk.google.com 的 A 记录。恢复双栈请切回 main 脚本。
+      // FCM 主服务器仅返回 AAAA（IPv6）；备用服务器仍使用双栈 DNS。
       [FCM_MAIN]: ["https://8.8.8.8/dns-query#自动选择&disable-ipv4=true"],
       ...Object.fromEntries(FCM_ALT.map(d => [d, GLOBAL_DNS])),
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
@@ -131,26 +131,6 @@ const main = (config) => {
       "geosite:geolocation-!cn": GLOBAL_DNS
     }
   };
-
-  // FCM 手动测试：仅 IPv6，不回退到 IPv4。保留订阅节点并避免重名。
-  const nodes = Array.isArray(config.proxies) ? config.proxies : [];
-  const testName = "强制IPv6直连";
-  let fcmV6 = testName;
-  for (let n = 2; ; n++) {
-    const existing = nodes.find(node => node.name === fcmV6);
-    if (!existing) {
-      config.proxies = [...nodes, {
-        name: fcmV6,
-        type: "direct",
-        "ip-version": "ipv6",
-        udp: true
-      }];
-      break;
-    }
-    if (existing.type === "direct" && existing["ip-version"] === "ipv6"
-        && existing.udp === true && Object.keys(existing).length === 4) break;
-    fcmV6 = testName + " " + n;
-  }
 
   // 代理组公共参数
   const REGIONS = ["香港", "台湾", "日本", "新加坡", "美国"];
@@ -184,7 +164,7 @@ const main = (config) => {
     selectGroup("苹果服务", DIRECT_OPTIONS),
     selectGroup("微软服务", DIRECT_OPTIONS),
     selectGroup("Google下载", ["DIRECT", "Google", "自动选择", ...REGIONS, "全部节点"]),
-    selectGroup("FCM推送", ["DIRECT", fcmV6, "自动选择", ...REGIONS, "全部节点"]),
+    selectGroup("FCM推送", DIRECT_OPTIONS),
     selectGroup("FCM备用", ["香港", "日本", "新加坡", "台湾", "美国", "自动选择", "全部节点", "DIRECT"]),
     selectGroup("三星服务", DIRECT_OPTIONS),
     regionGroup("香港", HK),
