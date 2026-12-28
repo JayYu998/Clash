@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+- 全面精简与优化：FCM 统一使用 googlefcm 规则集进行直连、双栈 Google DoH 解析及 Fake-IP 排除（覆盖 mtalk4）；广告拦截移至通用三星、苹果分类之前；修正倍率与地区匹配，空节点组回退 REJECT，测速要求 HTTP 204。保留 Google Play、三星服务、IPv6 和其他 DNS 策略，JS/JSON 一致性及静态测试通过，待手机运行验证。
+
 - 合并 FCM 主备分流：所有 mtalk 主备域名及 googlefcm 分类直接使用 DIRECT，取消两个 FCM 代理组；主备统一 Google DoH 双栈解析并排除 Fake-IP，其他服务分流保持不变。备用服务器直连稳定性待手机验证。
 
 - FCM 恢复双栈 DNS（保留 A / AAAA），主服务器仍使用 Google DoH，默认 DIRECT；保留真实 IP 解析例外和备用代理组，不引入强制 IPv6 节点、自动直连实验组或虚拟网卡改动。以连接稳定性为优先，待手机长期验证。

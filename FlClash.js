@@ -25,14 +25,14 @@ const main = (config) => {
   const CN_DNS = ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"];
   const GLOBAL_DNS = ["https://1.1.1.1/dns-query#自动选择", "https://8.8.8.8/dns-query#自动选择"];
   const EXCLUDE_INFO = "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$";
-  const EXCLUDE_AUTO = EXCLUDE_INFO + "|[2-9]\\s*[x×]|[1-9][0-9]+\\s*[x×]";
+  const EXCLUDE_AUTO = EXCLUDE_INFO + "|(?:^|[^0-9.])0*(?:[2-9]|[1-9][0-9]+)(?:\\.[0-9]+)?\\s*[x×](?:$|[^a-z0-9])";
 
   // 地区筛选
-  const HK = "(?i)香港|\\bHK\\b|Hong.?Kong|🇭🇰";
-  const TW = "(?i)台湾|台灣|台北|臺北|\\bTW\\b|Taiwan|🇹🇼";
-  const JP = "(?i)日本|东京|東京|大阪|埼玉|\\bJP\\b|Japan|🇯🇵";
-  const SG = "(?i)新加坡|狮城|獅城|\\bSG\\b|Singapore|🇸🇬";
-  const US = "(?i)美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|圣何塞|\\bUS\\b|\\bUSA\\b|United.?States|🇺🇸";
+  const HK = "(?i)香港|\\bHK(?:\\b|[0-9]+\\b)|Hong.?Kong|🇭🇰";
+  const TW = "(?i)台湾|台灣|台北|臺北|\\bTW(?:\\b|[0-9]+\\b)|Taiwan|🇹🇼";
+  const JP = "(?i)日本|东京|東京|大阪|埼玉|\\bJP(?:\\b|[0-9]+\\b)|Japan|🇯🇵";
+  const SG = "(?i)新加坡|狮城|獅城|\\bSG(?:\\b|[0-9]+\\b)|Singapore|🇸🇬";
+  const US = "(?i)美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|圣何塞|\\b(?:US|USA)(?:\\b|[0-9]+\\b)|United.?States|🇺🇸";
 
   // Google Play 下载
   const PLAY_DOWNLOAD_SUFFIX = ["googleapis.cn", "gvt1-cn.com", "xn--ngstr-cn-8za9o.com"];
@@ -48,14 +48,6 @@ const main = (config) => {
     "firebaseinstallations.googleapis.com", "fcmregistrations.googleapis.com",
     "play.google.com", "play.googleapis.com", "redirector.c.play.google.com",
     "connectivitycheck.gstatic.com", "connectivitycheck.android.com", "connectivitycheck.google.com"
-  ];
-
-  // FCM 推送
-  const FCM_DOMAINS = [
-    "mtalk.google.com",
-    "alt1-mtalk.google.com", "alt2-mtalk.google.com", "alt3-mtalk.google.com", "alt4-mtalk.google.com",
-    "alt5-mtalk.google.com", "alt6-mtalk.google.com", "alt7-mtalk.google.com", "alt8-mtalk.google.com",
-    "mtalk-dev.google.com", "mtalk-staging.google.com"
   ];
 
   // 三星服务
@@ -101,7 +93,7 @@ const main = (config) => {
     "fake-ip-filter": [
       "+.lan", "+.local", "+.localhost", "+.localdomain", "geosite:private",
       "+.msftconnecttest.com", "+.msftncsi.com", "time.*.com", "time.*.gov",
-      "time.*.edu.cn", "ntp.*.com", "+.pool.ntp.org", ...FCM_DOMAINS
+      "time.*.edu.cn", "ntp.*.com", "+.pool.ntp.org", "geosite:googlefcm"
     ],
     "default-nameserver": ["223.5.5.5", "119.29.29.29"],
     nameserver: GLOBAL_DNS,
@@ -116,7 +108,7 @@ const main = (config) => {
       "+.gvt1.com": CN_DNS,
       // FCM 与 GMS
       // FCM 主备统一使用 Google DoH，保留 A / AAAA。
-      ...Object.fromEntries(FCM_DOMAINS.map(d => [d, ["https://8.8.8.8/dns-query#自动选择"]])),
+      "geosite:googlefcm": ["https://8.8.8.8/dns-query#自动选择"],
       ...Object.fromEntries(GMS_DOMAINS.map(d => [d, GLOBAL_DNS])),
       // 三星、苹果、微软
       ...Object.fromEntries([...SAMSUNG_CN, ...SAMSUNG_GLOBAL].map(d => [`+.${d}`, CN_DNS])),
@@ -147,7 +139,9 @@ const main = (config) => {
     "exclude-type": "direct",
     filter: filter,
     "exclude-filter": EXCLUDE_INFO,
+    "empty-fallback": "REJECT",
     url: TEST_URL,
+    "expected-status": "204",
     interval: 600,
     lazy: true,
     timeout: 5000
@@ -174,7 +168,8 @@ const main = (config) => {
       type: "select",
       "include-all": true,
       "exclude-type": "direct",
-      "exclude-filter": EXCLUDE_INFO
+      "exclude-filter": EXCLUDE_INFO,
+      "empty-fallback": "REJECT"
     },
     {
       name: "自动选择",
@@ -182,7 +177,9 @@ const main = (config) => {
       "include-all": true,
       "exclude-type": "direct",
       "exclude-filter": EXCLUDE_AUTO,
+      "empty-fallback": "REJECT",
       url: TEST_URL,
+      "expected-status": "204",
       interval: 600,
       tolerance: 100,
       lazy: true,
@@ -202,20 +199,20 @@ const main = (config) => {
     "DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Google",
     "DOMAIN-SUFFIX,gvt1.com,Google",
     // FCM 主备统一直连，不单独建组
-    ...FCM_DOMAINS.map(d => `DOMAIN,${d},DIRECT`),
     "GEOSITE,googlefcm,DIRECT",
     // GMS
     ...GMS_DOMAINS.map(d => `DOMAIN,${d},Google`),
     "DOMAIN-SUFFIX,ggpht.com,Google",
     "DOMAIN,www.google.cn,DIRECT",
     "DOMAIN,www.gstatic.cn,DIRECT",
+    // 广告拦截（在通用服务分类前）
+    "GEOSITE,category-ads-all,REJECT",
     // 三星、苹果
     ...SAMSUNG_CN.map(d => `DOMAIN-SUFFIX,${d},DIRECT`),
     ...SAMSUNG_GLOBAL.map(d => `DOMAIN-SUFFIX,${d},三星服务`),
     "GEOSITE,samsung,三星服务",
     "GEOSITE,apple,苹果服务",
-    // 广告与 AI（优先于微软通用规则）
-    "GEOSITE,category-ads-all,REJECT",
+    // AI（优先于微软通用规则）
     "GEOSITE,category-ai-cn,DIRECT",
     "GEOSITE,category-ai-!cn,AI",
     // 微软服务
