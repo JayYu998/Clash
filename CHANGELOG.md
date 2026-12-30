@@ -1,5 +1,9 @@
 # 更新记录
 
+## Windows 版
+
+- 新增独立 Windows 覆写 JS／JSON。保留原有桌面通用服务分流；删除手机专用 FCM、GMS、Play 下载及三星策略；保留 Google 下载组并适配 Android Studio（默认跟随 Google）；Bing 搜索域名独立 DIRECT、国内 DoH 和 Fake-IP 排除，优先于广告与微软通用规则。JS/JSON 一致性、订阅节点保留及规则引用测试通过，Windows 客户端实际搜索待验证。原三星 Android 文件不变。
+
 ## 2026-12-28
 
 - 三星系统更新 DNS 专项优化：`+.ospserver.net` 使用已有国内 DoH（223.5.5.5、120.53.53.53，DIRECT），保留三星服务分流、Fake-IP、IPv6 和所有其他配置；下载改善待手机验证。

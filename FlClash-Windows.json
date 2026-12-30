@@ -1,0 +1,412 @@
+{
+  "mode": "rule",
+  "ipv6": true,
+  "unified-delay": true,
+  "tcp-concurrent": true,
+  "profile": {
+    "store-selected": true,
+    "store-fake-ip": true
+  },
+  "geodata-mode": true,
+  "geo-auto-update": true,
+  "geo-update-interval": 24,
+  "geox-url": {
+    "geoip": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.dat",
+    "geosite": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat",
+    "mmdb": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country-lite.mmdb",
+    "asn": "https://github.com/xishang0128/geoip/releases/download/latest/GeoLite2-ASN.mmdb"
+  },
+  "sniffer": {
+    "enable": true,
+    "force-dns-mapping": true,
+    "parse-pure-ip": true,
+    "override-destination": false,
+    "sniff": {
+      "HTTP": {
+        "ports": [
+          80,
+          "8080-8880"
+        ],
+        "override-destination": true
+      },
+      "TLS": {
+        "ports": [
+          443,
+          8443
+        ]
+      },
+      "QUIC": {
+        "ports": [
+          443,
+          8443
+        ]
+      }
+    },
+    "skip-domain": [
+      "Mijia Cloud",
+      "+.push.apple.com",
+      "+.push.google.com"
+    ]
+  },
+  "dns": {
+    "enable": true,
+    "ipv6": true,
+    "cache-algorithm": "arc",
+    "respect-rules": true,
+    "prefer-h3": false,
+    "enhanced-mode": "fake-ip",
+    "fake-ip-range": "198.18.0.1/16",
+    "fake-ip-range6": "fdfe:dcba:9876::1/64",
+    "fake-ip-filter-mode": "blacklist",
+    "fake-ip-filter": [
+      "+.lan",
+      "+.local",
+      "+.localhost",
+      "+.localdomain",
+      "geosite:private",
+      "+.msftconnecttest.com",
+      "+.msftncsi.com",
+      "time.*.com",
+      "time.*.gov",
+      "time.*.edu.cn",
+      "ntp.*.com",
+      "+.pool.ntp.org",
+      "+.bing.com",
+      "+.bing.com.cn",
+      "+.bing.net",
+      "+.bingapis.com",
+      "+.bingstatic.com"
+    ],
+    "default-nameserver": [
+      "223.5.5.5",
+      "119.29.29.29"
+    ],
+    "nameserver": [
+      "https://1.1.1.1/dns-query#自动选择",
+      "https://8.8.8.8/dns-query#自动选择"
+    ],
+    "proxy-server-nameserver": [
+      "https://223.5.5.5/dns-query#DIRECT",
+      "https://120.53.53.53/dns-query#DIRECT"
+    ],
+    "direct-nameserver": [
+      "https://223.5.5.5/dns-query#DIRECT",
+      "https://120.53.53.53/dns-query#DIRECT"
+    ],
+    "direct-nameserver-follow-policy": true,
+    "nameserver-policy": {
+      "+.bing.com": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "+.bing.com.cn": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "+.bing.net": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "+.bingapis.com": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "+.bingstatic.com": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "dl.google.com": [
+        "https://1.1.1.1/dns-query#自动选择",
+        "https://8.8.8.8/dns-query#自动选择"
+      ],
+      "dl.l.google.com": [
+        "https://1.1.1.1/dns-query#自动选择",
+        "https://8.8.8.8/dns-query#自动选择"
+      ],
+      "dl-ssl.google.com": [
+        "https://1.1.1.1/dns-query#自动选择",
+        "https://8.8.8.8/dns-query#自动选择"
+      ],
+      "maven.google.com": [
+        "https://1.1.1.1/dns-query#自动选择",
+        "https://8.8.8.8/dns-query#自动选择"
+      ],
+      "+.googleapis.cn": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "geosite:apple": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "+.officeapps.live.com": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "geosite:github": [
+        "https://1.1.1.1/dns-query#自动选择",
+        "https://8.8.8.8/dns-query#自动选择"
+      ],
+      "geosite:microsoft": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "geosite:onedrive": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "geosite:cn,private": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://120.53.53.53/dns-query#DIRECT"
+      ],
+      "geosite:geolocation-!cn": [
+        "https://1.1.1.1/dns-query#自动选择",
+        "https://8.8.8.8/dns-query#自动选择"
+      ]
+    }
+  },
+  "proxy-groups": [
+    {
+      "name": "默认",
+      "type": "select",
+      "proxies": [
+        "自动选择",
+        "DIRECT",
+        "香港",
+        "台湾",
+        "日本",
+        "新加坡",
+        "美国",
+        "全部节点"
+      ]
+    },
+    {
+      "name": "Google",
+      "type": "select",
+      "proxies": [
+        "自动选择",
+        "香港",
+        "台湾",
+        "日本",
+        "新加坡",
+        "美国",
+        "全部节点",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "AI",
+      "type": "select",
+      "proxies": [
+        "美国",
+        "日本",
+        "新加坡",
+        "台湾",
+        "香港",
+        "自动选择",
+        "全部节点",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "NETFLIX",
+      "type": "select",
+      "proxies": [
+        "自动选择",
+        "香港",
+        "台湾",
+        "日本",
+        "新加坡",
+        "美国",
+        "全部节点",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "Spotify",
+      "type": "select",
+      "proxies": [
+        "自动选择",
+        "香港",
+        "台湾",
+        "日本",
+        "新加坡",
+        "美国",
+        "全部节点",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "苹果服务",
+      "type": "select",
+      "proxies": [
+        "DIRECT",
+        "自动选择",
+        "香港",
+        "台湾",
+        "日本",
+        "新加坡",
+        "美国",
+        "全部节点"
+      ]
+    },
+    {
+      "name": "微软服务",
+      "type": "select",
+      "proxies": [
+        "DIRECT",
+        "自动选择",
+        "香港",
+        "台湾",
+        "日本",
+        "新加坡",
+        "美国",
+        "全部节点"
+      ]
+    },
+    {
+      "name": "Google下载",
+      "type": "select",
+      "proxies": [
+        "Google",
+        "DIRECT",
+        "自动选择",
+        "香港",
+        "台湾",
+        "日本",
+        "新加坡",
+        "美国",
+        "全部节点"
+      ]
+    },
+    {
+      "name": "香港",
+      "type": "fallback",
+      "include-all": true,
+      "exclude-type": "direct",
+      "filter": "(?i)香港|\\bHK(?:\\b|[0-9]+\\b)|Hong.?Kong|🇭🇰",
+      "exclude-filter": "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$",
+      "empty-fallback": "REJECT",
+      "url": "https://www.gstatic.com/generate_204",
+      "expected-status": "204",
+      "interval": 600,
+      "lazy": true,
+      "timeout": 5000
+    },
+    {
+      "name": "台湾",
+      "type": "fallback",
+      "include-all": true,
+      "exclude-type": "direct",
+      "filter": "(?i)台湾|台灣|台北|臺北|\\bTW(?:\\b|[0-9]+\\b)|Taiwan|🇹🇼",
+      "exclude-filter": "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$",
+      "empty-fallback": "REJECT",
+      "url": "https://www.gstatic.com/generate_204",
+      "expected-status": "204",
+      "interval": 600,
+      "lazy": true,
+      "timeout": 5000
+    },
+    {
+      "name": "日本",
+      "type": "fallback",
+      "include-all": true,
+      "exclude-type": "direct",
+      "filter": "(?i)日本|东京|東京|大阪|埼玉|\\bJP(?:\\b|[0-9]+\\b)|Japan|🇯🇵",
+      "exclude-filter": "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$",
+      "empty-fallback": "REJECT",
+      "url": "https://www.gstatic.com/generate_204",
+      "expected-status": "204",
+      "interval": 600,
+      "lazy": true,
+      "timeout": 5000
+    },
+    {
+      "name": "新加坡",
+      "type": "fallback",
+      "include-all": true,
+      "exclude-type": "direct",
+      "filter": "(?i)新加坡|狮城|獅城|\\bSG(?:\\b|[0-9]+\\b)|Singapore|🇸🇬",
+      "exclude-filter": "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$",
+      "empty-fallback": "REJECT",
+      "url": "https://www.gstatic.com/generate_204",
+      "expected-status": "204",
+      "interval": 600,
+      "lazy": true,
+      "timeout": 5000
+    },
+    {
+      "name": "美国",
+      "type": "fallback",
+      "include-all": true,
+      "exclude-type": "direct",
+      "filter": "(?i)美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|圣何塞|\\b(?:US|USA)(?:\\b|[0-9]+\\b)|United.?States|🇺🇸",
+      "exclude-filter": "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$",
+      "empty-fallback": "REJECT",
+      "url": "https://www.gstatic.com/generate_204",
+      "expected-status": "204",
+      "interval": 600,
+      "lazy": true,
+      "timeout": 5000
+    },
+    {
+      "name": "全部节点",
+      "type": "select",
+      "include-all": true,
+      "exclude-type": "direct",
+      "exclude-filter": "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$",
+      "empty-fallback": "REJECT"
+    },
+    {
+      "name": "自动选择",
+      "type": "url-test",
+      "include-all": true,
+      "exclude-type": "direct",
+      "exclude-filter": "(?i)流量|套餐|到期|过期|重置|建议|官网|剩余|公告|通知|^DIRECT$|^直连$|(?:^|[^0-9.])0*(?:[2-9]|[1-9][0-9]+)(?:\\.[0-9]+)?\\s*[x×](?:$|[^a-z0-9])",
+      "empty-fallback": "REJECT",
+      "url": "https://www.gstatic.com/generate_204",
+      "expected-status": "204",
+      "interval": 600,
+      "tolerance": 100,
+      "lazy": true,
+      "timeout": 5000
+    }
+  ],
+  "rules": [
+    "GEOSITE,private,DIRECT",
+    "GEOIP,private,DIRECT,no-resolve",
+    "DOMAIN-SUFFIX,bing.com,DIRECT",
+    "DOMAIN-SUFFIX,bing.com.cn,DIRECT",
+    "DOMAIN-SUFFIX,bing.net,DIRECT",
+    "DOMAIN-SUFFIX,bingapis.com,DIRECT",
+    "DOMAIN-SUFFIX,bingstatic.com,DIRECT",
+    "DOMAIN,dl.google.com,Google下载",
+    "DOMAIN,dl.l.google.com,Google下载",
+    "DOMAIN,dl-ssl.google.com,Google下载",
+    "DOMAIN,maven.google.com,Google下载",
+    "DOMAIN-SUFFIX,googleapis.cn,DIRECT",
+    "DOMAIN-SUFFIX,ggpht.com,Google",
+    "DOMAIN,www.google.cn,DIRECT",
+    "DOMAIN,www.gstatic.cn,DIRECT",
+    "GEOSITE,category-ads-all,REJECT",
+    "GEOSITE,apple,苹果服务",
+    "GEOSITE,category-ai-cn,DIRECT",
+    "GEOSITE,category-ai-!cn,AI",
+    "DOMAIN-SUFFIX,officeapps.live.com,微软服务",
+    "GEOSITE,onedrive,微软服务",
+    "GEOSITE,github,默认",
+    "GEOSITE,microsoft,微软服务",
+    "GEOSITE,steam@cn,DIRECT",
+    "GEOSITE,category-games@cn,DIRECT",
+    "GEOSITE,netflix,NETFLIX",
+    "GEOSITE,spotify,Spotify",
+    "GEOSITE,youtube,默认",
+    "GEOSITE,google,Google",
+    "GEOSITE,cn,DIRECT",
+    "GEOSITE,geolocation-!cn,默认",
+    "GEOIP,google,Google,no-resolve",
+    "GEOIP,netflix,NETFLIX,no-resolve",
+    "GEOIP,CN,DIRECT",
+    "MATCH,默认"
+  ]
+}
